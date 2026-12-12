@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fugitive, by Harry</title>
+<meta name="claude:search" content="Harry's personal portfolio site, Fugitive. One scrolling page with architecture studio projects, travel photos, a short biography and contact email. The big title casts a shadow that follows Singapore time.">
+<meta name="description" content="Harry's architecture work, photographs and life. Fleeting.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6e9e6;--ink:#162029;--blue:#1d4b8f;--sun:#e3a92b;--shade:#a9b1b0}
+@media (prefers-color-scheme:dark){:root{--bg:#131b24;--ink:#e4e8e6;--blue:#8db4ee;--shade:#05080c}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:1.08rem/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,nav,figcaption{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
+.w{max-width:1080px;margin:auto;padding:0 22px}
+a{color:var(--blue);text-underline-offset:4px} a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:20px;padding-top:20px;font-weight:500} nav a{color:inherit;text-decoration:none}
+header h1{font-size:clamp(4rem,19vw,13rem);font-weight:800;letter-spacing:-.04em;padding:11vh 0 .15em;text-shadow:var(--sx,.08em) var(--sy,.08em) 0 var(--shade)}
+.sub{max-width:34ch;font-size:1.3rem} .clock{margin:14px 0 36px;font-size:.95rem;opacity:.75}
+.ph{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,transparent 0 11px,color-mix(in srgb,var(--ink) 9%,transparent) 11px 12px)}
+.ph-t{position:absolute;left:12px;bottom:8px;font-size:.9rem;opacity:.7}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ph{aspect-ratio:16/9}
+section{padding-top:110px} h2{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;margin-bottom:14px}
+section>.w>p{max-width:56ch}
+.proj{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:end;margin-top:48px}
+.proj:nth-of-type(even) .ph{order:2}
+.proj .ph img{object-fit:contain}
+h3{font-size:1.7rem;margin-bottom:8px} .code{font-size:.9rem;opacity:.65;margin-top:8px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px max(22px,calc((100% - 1036px)/2)) 16px}
+figure{flex:0 0 min(78vw,420px);scroll-snap-align:center} figure .ph{aspect-ratio:3/4} figcaption{padding-top:10px;font-weight:500}
+ol{list-style:none;padding:0;margin-top:30px;border-left:2px solid var(--blue)}
+li{padding:0 0 28px 22px;position:relative;max-width:60ch} li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--sun)}
+li b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem}
+footer{margin-top:110px;padding:60px 0;background:var(--blue);color:var(--bg)} footer a{color:inherit;overflow-wrap:anywhere}
+.joke{margin-top:44px;font-size:.95rem;max-width:48ch}
+@media (max-width:700px){.proj{grid-template-columns:1fr;gap:14px}.proj:nth-of-type(even) .ph{order:0}section{padding-top:80px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="#architecture">Architecture</a><a href="#places">Photos</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<header class="w">
+<h1>Fugitive</h1>
+<p class="sub">Fleeting. I'm Harry, an independent life dreamer who loves nature, buildings and a common shot.</p>
+<p class="clock" id="clock">The shadow above follows the time of day in Singapore.</p>
+<div class="hero"><span class="ph"><span class="ph-t">Cover photograph</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2020/06/img_3355.jpg" alt="Cover photograph" referrerpolicy="no-referrer" onerror="this.remove()"></span></div>
+</header>
+<section id="architecture"><div class="w"><h2>Being an architect</h2>
+<p>I studied architecture at the Sheffield School of Architecture, where I liked making models and imagining what a building could be.</p><article class="proj"><span class="ph"><span class="ph-t">Made, un-made, remade</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/section-e5b08fe59bbe.jpg?w=1024" alt="Made, un-made, remade" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Made, un-made, remade</h3><p>A design project built around reclaimed material. Shown in a 2022 school exhibition.</p><p class="code">Studio project P2</p></div></article><article class="proj"><span class="ph"><span class="ph-t">Garden in Iceland</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_7638.jpg.jpg?w=1024" alt="Garden in Iceland" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Garden in Iceland</h3><p>A tropical garden.</p><p class="code">Studio project P1</p></div></article><article class="proj"><span class="ph"><span class="ph-t">Community</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/image.png?w=1024" alt="Community" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Community</h3><p>Multi-generation housing.</p><p class="code">Studio project P3</p></div></article><article class="proj"><span class="ph"><span class="ph-t">Library</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/screenshot-2021-12-22-010253.png?w=969" alt="Library" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Library</h3><p>A community library.</p><p class="code">Studio project P2</p></div></article></div></section>
+<section id="places"><div class="w"><h2>Common shot</h2><p>Places I stopped long enough to take a picture. Swipe sideways.</p></div>
+<div class="strip" tabindex="0" aria-label="Photographs"><figure><span class="ph"><span class="ph-t">Lisbon, Portugal</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_0136.jpg?w=1024" alt="Lisbon, Portugal" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Lisbon, Portugal</figcaption></figure><figure><span class="ph"><span class="ph-t">Scarborough, England</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_7060-2-edited-1.jpg" alt="Scarborough, England" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Scarborough, England</figcaption></figure><figure><span class="ph"><span class="ph-t">Hebei, China</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_3280.jpg?w=1024" alt="Hebei, China" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Hebei, China</figcaption></figure><figure><span class="ph"><span class="ph-t">Paris, France</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_1660-edited.jpg" alt="Paris, France" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Paris, France</figcaption></figure><figure><span class="ph"><span class="ph-t">Tibet, China</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_5613.jpg?w=1024" alt="Tibet, China" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Tibet, China</figcaption></figure></div></section>
+<section id="about"><div class="w"><h2>About</h2>
+<p>Born in Hebei, with stops in Beijing, Ontario and Sheffield on the way to Singapore.</p>
+<ol>
+<li><b>Toronto</b>High school.</li>
+<li><b>Sheffield, 2019 to 2022</b>Bachelor's in architecture, RIBA Part 1.</li>
+<li><b>Singapore, 2023 to 2025</b>Master of Arts (Arts and Cultural Entrepreneurship), National University of Singapore.</li>
+<li><b>Singapore, now</b>Working in e-commerce. Earlier internships: product management at TikTok, business strategy at Y1 and RSM.</li>
+</ol></div></section>
+<footer id="contact"><div class="w"><h2>Say hello</h2>
+<p>Had a brainwave? Write to me at <a href="mailto:shi.harry.77@gmail.com">shi.harry.77@gmail.com</a></p>
+<p class="joke">"What's wrong with your legs?"<br>"Um, nothin' at all, thank you. My legs are just fine and dandy."</p></div></footer>
+<script>
+function tick(){
+ var d=new Date(Date.now()+8*36e5),h=d.getUTCHours()+d.getUTCMinutes()/60,day=h>=7&&h<19;
+ var a=(day?(h-7):((h+5)%24))/12*Math.PI, x=Math.cos(a)*.13, y=.03+(1-Math.sin(a))*.08;
+ var s=document.documentElement.style;s.setProperty('--sx',x.toFixed(3)+'em');s.setProperty('--sy',y.toFixed(3)+'em');
+ var t=('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2);
+ document.getElementById('clock').textContent="It's "+t+" in Singapore. The shadow is cast by the "+(day?"sun":"moon")+".";
+}
+tick();setInterval(tick,60000);
+</script>
+</body>
+</html>
