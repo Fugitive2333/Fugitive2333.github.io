@@ -71,7 +71,7 @@ for q in cl:
     txt=f"{label}, {q['k']} photo{'s' if q['k']>1 else ''}"
     r=6+q['k']*1.4
     pins+=f'<g class="pin" tabindex="0" role="button" aria-label="{txt}" data-c="{q["c"]}" data-t="{txt}" transform="translate({x:.1f} {y:.1f})"><circle class="hit" r="26"/><circle class="ring" r="{r:.1f}"/><circle class="dot" r="{r:.1f}"/></g>'
-MAP='<svg id="wm" class="wm" viewBox="0 0 1000 394.4" role="group" aria-label="World map of photo locations"><path class="land" d="'+open(os.path.join(HERE,'land.txt')).read()+'"/>'+pins+'<g id="gl"></g></svg>'
+MAP='<div class="mscroll" id="ms"><svg id="wm" class="wm" viewBox="0 0 1000 394.4" role="group" aria-label="World map of photo locations"><path class="land" d="'+open(os.path.join(HERE,'land.txt')).read()+'"/>'+pins+'<g id="gl"></g></svg></div>'
 POOL=json.dumps([[f,n,c,la,lo] for n,c,la,lo,f in photos if f.startswith('photos/')],ensure_ascii=False)
 t=open(os.path.join(HERE,'template.html')).read()
 for k,v in (('__MAP__',MAP),('__POOL__',POOL),('__P__',P),('__G__',G),('__CHIPS__',chips),('__NPH__',str(len(photos))),('__NPL__',str(len({p[0] for p in photos}))),('__NP__',str(len({p[0] for p in photos}|{'Beijing','Toronto','Sheffield'}))),('__HERO__',img('2020/06/img_3355.jpg?w=1800','Red palace door, cover photograph',True))):

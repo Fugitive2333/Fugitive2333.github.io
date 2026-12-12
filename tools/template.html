@@ -59,9 +59,11 @@ h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.03em;line
 /* play */
 /* map */
 .mapbox{background:var(--card);padding:10px 10px 6px}
-.wm{width:100%;height:auto;display:block;touch-action:manipulation}
+.mscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wm{width:100%;height:auto;display:block;touch-action:pan-x pan-y}
+@media(max-width:640px){.wm{width:200%}}
 .land{fill:var(--ink);opacity:.16}
-.pin{cursor:pointer;outline:none}.pin .hit{fill:transparent}.pin .dot{fill:var(--hot);stroke:var(--bg);stroke-width:2;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.pin{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.pin .hit{fill:transparent}.pin .dot{fill:var(--hot);stroke:var(--bg);stroke-width:2;transition:transform .2s;transform-box:fill-box;transform-origin:center}
 .pin:hover .dot,.pin:focus-visible .dot,.pin.on .dot{transform:scale(1.5)}
 .pin .ring{fill:none;stroke:var(--hot);stroke-width:1.5;opacity:.45;transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
 @keyframes pl{from{transform:scale(.8);opacity:.6}to{transform:scale(2.2);opacity:0}}
@@ -215,9 +217,11 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 io.observe($('.stats'));
 /* map + guess game */
 (function(){
+var ms=$('#ms');function ctr(){if(ms.scrollWidth>ms.clientWidth)ms.scrollLeft=ms.scrollWidth*.8-ms.clientWidth/2}ctr();
 var svg=$('#wm'),mi=$('#mi'),go=$('#mgo'),cur=null,POOL=__POOL__;
 function sel(p){$$('.pin').forEach(function(x){x.classList.toggle('on',x===p)});cur=p;mi.textContent=p.dataset.t;go.hidden=false}
 $$('.pin').forEach(function(p){p.onclick=function(){sel(p)};p.onmouseenter=function(){if(!playing)sel(p)};p.onfocus=function(){sel(p)};p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(p)}}});
+svg.addEventListener('click',function(e){if(playing)return;var b=null,d=30;$$('.pin').forEach(function(p){var r=p.getBoundingClientRect(),h=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(h<d){d=h;b=p}});if(b)sel(b)});
 go.onclick=function(){if(!cur)return;var c=$('.chip[data-f="'+cur.dataset.c+'"]');if(c)c.click();$('#photos').scrollIntoView({behavior:'smooth'})};
 var playing=false,round=0,total=0,answered=false,picks=[],gl=svg.querySelector('#gl'),NS='http://www.w3.org/2000/svg';
 function hav(a,b,c,d){var p=Math.PI/180,x=Math.sin((c-a)*p/2)*Math.sin((c-a)*p/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)*Math.sin((d-b)*p/2);return Math.round(12742*Math.asin(Math.sqrt(x)))}

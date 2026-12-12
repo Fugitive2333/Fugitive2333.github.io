@@ -1,6 +1,7 @@
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    import os as _o
+    b=p.chromium.launch(executable_path='/opt/pw-browsers/chromium') if _o.path.exists('/opt/pw-browsers/chromium') else p.chromium.launch()
     for n,w,h in (('m',390,844),('d',1280,800)):
         pg=b.new_page(viewport={'width':w,'height':h}); errs=[]
         pg.on('pageerror',lambda e:errs.append(str(e)))
@@ -10,7 +11,7 @@ with sync_playwright() as p:
         pg.locator('#map').scroll_into_view_if_needed()
         pg.locator('#mapbox').screenshot(path=f'/tmp/map_{n}.png')
         pg.click('#gplay'); pg.wait_for_timeout(400)
-        box=pg.locator('#wm').bounding_box()
+        box=pg.locator('#ms').bounding_box()
         for r in range(5):
             pg.mouse.click(box['x']+box['width']*(0.3+0.1*r),box['y']+box['height']*0.4); pg.wait_for_timeout(200)
             if r==0: pg.screenshot(path=f'/tmp/game1_{n}.png')
