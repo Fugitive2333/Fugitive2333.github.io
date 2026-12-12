@@ -4,74 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fugitive, by Harry</title>
-<meta name="claude:search" content="Harry's personal portfolio site, Fugitive. One scrolling page with architecture studio projects, travel photos, a short biography and contact email. The big title casts a shadow that follows Singapore time.">
 <meta name="description" content="Harry's architecture work, photographs and life. Fleeting.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<meta property="og:title" content="Fugitive, by Harry">
+<meta property="og:description" content="Architecture, photographs and a shadow that follows Singapore time.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e6e9e6;--ink:#162029;--blue:#1d4b8f;--sun:#e3a92b;--shade:#a9b1b0}
-@media (prefers-color-scheme:dark){:root{--bg:#131b24;--ink:#e4e8e6;--blue:#8db4ee;--shade:#05080c}}
+:root{--bg:#e8ebec;--card:#dde2e3;--ink:#10161c;--mute:color-mix(in srgb,var(--ink) 62%,transparent);--line:color-mix(in srgb,var(--ink) 22%,transparent);--hot:#ff4b1f;--blue:#1b3dbd;--shade:#a8b2b4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1419;--card:#18202a;--ink:#e6ebec;--hot:#ff6a3d;--blue:#0b1e6e;--shade:#04070a}}
+:root[data-theme=dark]{--bg:#0e1419;--card:#18202a;--ink:#e6ebec;--hot:#ff6a3d;--blue:#0b1e6e;--shade:#04070a}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:1.08rem/1.65 "Source Serif 4",Georgia,serif}
-h1,h2,h3,nav,figcaption{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
-.w{max-width:1080px;margin:auto;padding:0 22px}
-a{color:var(--blue);text-underline-offset:4px} a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-nav{display:flex;flex-wrap:wrap;gap:20px;padding-top:20px;font-weight:500} nav a{color:inherit;text-decoration:none}
-header h1{font-size:clamp(4rem,19vw,13rem);font-weight:800;letter-spacing:-.04em;padding:11vh 0 .15em;text-shadow:var(--sx,.08em) var(--sy,.08em) 0 var(--shade)}
-.sub{max-width:34ch;font-size:1.3rem} .clock{margin:14px 0 36px;font-size:.95rem;opacity:.75}
-.ph{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,transparent 0 11px,color-mix(in srgb,var(--ink) 9%,transparent) 11px 12px)}
-.ph-t{position:absolute;left:12px;bottom:8px;font-size:.9rem;opacity:.7}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .ph{aspect-ratio:16/9}
-section{padding-top:110px} h2{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;margin-bottom:14px}
-section>.w>p{max-width:56ch}
-.proj{display:grid;grid-template-columns:3fr 2fr;gap:32px;align-items:end;margin-top:48px}
-.proj:nth-of-type(even) .ph{order:2}
-.proj .ph img{object-fit:contain}
-h3{font-size:1.7rem;margin-bottom:8px} .code{font-size:.9rem;opacity:.65;margin-top:8px}
-.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px max(22px,calc((100% - 1036px)/2)) 16px}
-figure{flex:0 0 min(78vw,420px);scroll-snap-align:center} figure .ph{aspect-ratio:3/4} figcaption{padding-top:10px;font-weight:500}
-ol{list-style:none;padding:0;margin-top:30px;border-left:2px solid var(--blue)}
-li{padding:0 0 28px 22px;position:relative;max-width:60ch} li::before{content:"";position:absolute;left:-7px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--sun)}
-li b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem}
-footer{margin-top:110px;padding:60px 0;background:var(--blue);color:var(--bg)} footer a{color:inherit;overflow-wrap:anywhere}
-.joke{margin-top:44px;font-size:.95rem;max-width:48ch}
-@media (max-width:700px){.proj{grid-template-columns:1fr;gap:14px}.proj:nth-of-type(even) .ph{order:0}section{padding-top:80px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:1.1rem/1.65 Newsreader,Georgia,serif;overflow-x:hidden}
+h1,h2,h3,nav,.sx,figcaption,button,.chip{font-family:Syne,system-ui,sans-serif}
+.w{max-width:1120px;margin:auto;padding:0 22px}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button{cursor:pointer;color:inherit;background:none;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:700;font-size:.85rem}
+button:hover{border-color:var(--ink)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:22px;height:56px}
+.bar b{font:800 1.15rem Syne;margin-right:auto}
+.bar a{text-decoration:none;font:700 .85rem Syne}.bar a:hover{color:var(--hot)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--hot);width:var(--p,0%)}
+@media(max-width:640px){.bar a{display:none}}
+/* hero */
+header{padding-top:7vh}
+h1{font-size:clamp(3.6rem,16.5vw,12.5rem);font-weight:800;letter-spacing:-.05em;line-height:.95;padding-bottom:.12em;text-shadow:var(--sx,.07em) var(--sy,.07em) 0 var(--shade)}
+.lede{max-width:30ch;font-size:1.5rem;line-height:1.35;margin:10px 0 34px}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);font-family:Syne}
+.tb div{padding:10px 14px;border-right:1px solid var(--ink)}.tb div:last-child{border:0}
+.tb small{display:block;font-weight:500;font-size:.72rem;color:var(--mute)}.tb span{font-weight:700;font-size:1.02rem}
+@media(max-width:760px){.tb{grid-template-columns:1fr 1fr}.tb div:nth-child(2){border-right:0}.tb div:nth-child(-n+2){border-bottom:1px solid var(--ink)}}
+.cover{margin-top:14px;aspect-ratio:21/9;background:var(--card);overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+/* sections */
+section{padding-top:96px}
+.hd{display:flex;align-items:baseline;gap:18px;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:26px}
+h2{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.hd p{margin-left:auto;max-width:34ch;color:var(--mute);font-size:1rem;line-height:1.4}
+@media(max-width:700px){.hd{flex-direction:column;gap:8px}.hd p{margin:0}}
+/* projects */
+.pjs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pj{background:var(--card);position:relative}.pj.wide{grid-column:1/-1}
+.pjimg{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;cursor:zoom-in}
+.pj.wide .pjimg{aspect-ratio:16/8}
+.pjimg img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s}
+.pj:hover img{transform:scale(1.03)}
+.pj figcaption{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 14px;font-weight:500}
+.pj b{font-size:1.1rem;font-weight:700}.pj span{grid-column:1;font:400 1rem Newsreader;color:var(--mute)}
+.pj i{grid-row:1/3;grid-column:2;font-size:.8rem;font-style:normal;align-self:center;color:var(--hot)}
+@media(max-width:640px){.pjs{grid-template-columns:1fr}.pj.wide .pjimg{aspect-ratio:4/3}}
+/* play */
+.play{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;background:var(--card);padding:22px}
+canvas{width:100%;height:auto;aspect-ratio:4/3;touch-action:manipulation;cursor:pointer;display:block}
+.play p{margin-bottom:14px}.play .ctl{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.play{grid-template-columns:1fr}}
+/* photos */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gal{columns:3 280px;column-gap:10px}
+.ph{break-inside:avoid;margin-bottom:10px;position:relative;background:var(--card);min-height:180px;cursor:zoom-in;overflow:hidden}
+.ph img{width:100%;display:block;transition:transform .5s}.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:0;bottom:0;right:0;padding:26px 12px 10px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .25s}
+.ph:hover figcaption,.ph:focus-visible figcaption{opacity:1}.ph small{margin-left:8px;font-weight:500;opacity:.8}
+@media(hover:none){.ph figcaption{opacity:1}}
+/* distance */
+.dist{list-style:none;padding:0;display:grid;gap:6px}
+.dist li{position:relative;display:flex;justify-content:space-between;padding:9px 12px;font-family:Syne;font-weight:700;overflow:hidden;isolation:isolate}
+.dist li::before{content:"";position:absolute;inset:0;width:calc(var(--w)*100%);background:var(--card);z-index:-1;transform-origin:left;animation:g 1s cubic-bezier(.2,.7,.2,1) both;animation-play-state:paused}
+.dist.on li::before{animation-play-state:running}
+@keyframes g{from{transform:scaleX(0)}}
+.dist small{font-weight:500;color:var(--mute);margin-left:10px}.dist em{font-style:normal}
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ab p+p{margin-top:1em}
+.tl{list-style:none;padding:0;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding:0 0 22px 22px}.tl li::before{content:"";position:absolute;left:-7px;top:.5em;width:12px;height:12px;background:var(--hot)}
+.tl b{display:block;font:700 1.05rem Syne}.tl span{color:var(--mute)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.skills span{border:1px solid var(--ink);padding:5px 12px;border-radius:99px;font:700 .85rem Syne}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:1px solid var(--ink)}
+.stats div{padding:16px 0}.stats b{display:block;font:800 clamp(2.4rem,7vw,4.5rem) Syne;line-height:1}.stats span{color:var(--mute)}
+@media(max-width:760px){.ab{grid-template-columns:1fr;gap:10px}}
+/* footer */
+footer{margin-top:110px;background:var(--blue);color:#fff;padding:70px 0 50px}
+footer h2{font-size:clamp(2.6rem,10vw,7rem)}
+footer .row{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+footer button,footer a.b{border-color:rgba(255,255,255,.5);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:9px 18px;font:700 .9rem Syne}
+.joke{max-width:46ch;margin-top:40px;border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+.joke button{margin-top:12px}
+.joke .re{display:none;margin-top:10px}.joke.open .re{display:block}
+small.f{display:block;margin-top:50px;opacity:.7;font-size:.9rem}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%}
+dialog::backdrop{background:rgba(5,8,10,.92)}
+dialog .in{height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:16px;color:#fff}
+dialog img{max-width:100%;max-height:82vh;object-fit:contain}
+dialog .cp{display:flex;gap:10px;align-items:center;font-family:Syne;font-weight:700}
+dialog button{color:#fff;border-color:rgba(255,255,255,.5)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav class="w"><a href="#architecture">Architecture</a><a href="#places">Photos</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="bar"><div class="w"><b>Fugitive</b><a href="#work">Work</a><a href="#photos">Photos</a><a href="#play">Play</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" aria-label="Switch light and dark theme">Theme</button></div><div class="prog" id="prog"></div></div>
 <header class="w">
 <h1>Fugitive</h1>
-<p class="sub">Fleeting. I'm Harry, an independent life dreamer who loves nature, buildings and a common shot.</p>
-<p class="clock" id="clock">The shadow above follows the time of day in Singapore.</p>
-<div class="hero"><span class="ph"><span class="ph-t">Cover photograph</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2020/06/img_3355.jpg" alt="Cover photograph" referrerpolicy="no-referrer" onerror="this.remove()"></span></div>
+<p class="lede">Fleeting. An independent life dreamer who loves nature, buildings and a common shot.</p>
+<div class="tb" aria-label="Where Harry is now">
+<div><small>Name</small><span>Harry</span></div>
+<div><small>Based in</small><span>Singapore</span></div>
+<div><small>Local time</small><span id="t">--:--</span></div>
+<div><small>Outside</small><span id="wx">checking</span></div>
+</div>
+<div class="cover"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2020/06/img_3355.jpg" alt="Red palace door, cover photograph" referrerpolicy="no-referrer" onerror="this.remove()"></div>
 </header>
-<section id="architecture"><div class="w"><h2>Being an architect</h2>
-<p>I studied architecture at the Sheffield School of Architecture, where I liked making models and imagining what a building could be.</p><article class="proj"><span class="ph"><span class="ph-t">Made, un-made, remade</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/section-e5b08fe59bbe.jpg?w=1024" alt="Made, un-made, remade" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Made, un-made, remade</h3><p>A design project built around reclaimed material. Shown in a 2022 school exhibition.</p><p class="code">Studio project P2</p></div></article><article class="proj"><span class="ph"><span class="ph-t">Garden in Iceland</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_7638.jpg.jpg?w=1024" alt="Garden in Iceland" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Garden in Iceland</h3><p>A tropical garden.</p><p class="code">Studio project P1</p></div></article><article class="proj"><span class="ph"><span class="ph-t">Community</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/image.png?w=1024" alt="Community" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Community</h3><p>Multi-generation housing.</p><p class="code">Studio project P3</p></div></article><article class="proj"><span class="ph"><span class="ph-t">Library</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/screenshot-2021-12-22-010253.png?w=969" alt="Library" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Library</h3><p>A community library.</p><p class="code">Studio project P2</p></div></article></div></section>
-<section id="places"><div class="w"><h2>Common shot</h2><p>Places I stopped long enough to take a picture. Swipe sideways.</p></div>
-<div class="strip" tabindex="0" aria-label="Photographs"><figure><span class="ph"><span class="ph-t">Lisbon, Portugal</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_0136.jpg?w=1024" alt="Lisbon, Portugal" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Lisbon, Portugal</figcaption></figure><figure><span class="ph"><span class="ph-t">Scarborough, England</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_7060-2-edited-1.jpg" alt="Scarborough, England" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Scarborough, England</figcaption></figure><figure><span class="ph"><span class="ph-t">Hebei, China</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_3280.jpg?w=1024" alt="Hebei, China" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Hebei, China</figcaption></figure><figure><span class="ph"><span class="ph-t">Paris, France</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_1660-edited.jpg" alt="Paris, France" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Paris, France</figcaption></figure><figure><span class="ph"><span class="ph-t">Tibet, China</span><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_5613.jpg?w=1024" alt="Tibet, China" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><figcaption>Tibet, China</figcaption></figure></div></section>
-<section id="about"><div class="w"><h2>About</h2>
-<p>Born in Hebei, with stops in Beijing, Ontario and Sheffield on the way to Singapore.</p>
-<ol>
-<li><b>Toronto</b>High school.</li>
-<li><b>Sheffield, 2019 to 2022</b>Bachelor's in architecture, RIBA Part 1.</li>
-<li><b>Singapore, 2023 to 2025</b>Master of Arts (Arts and Cultural Entrepreneurship), National University of Singapore.</li>
-<li><b>Singapore, now</b>Working in e-commerce. Earlier internships: product management at TikTok, business strategy at Y1 and RSM.</li>
-</ol></div></section>
-<footer id="contact"><div class="w"><h2>Say hello</h2>
-<p>Had a brainwave? Write to me at <a href="mailto:shi.harry.77@gmail.com">shi.harry.77@gmail.com</a></p>
-<p class="joke">"What's wrong with your legs?"<br>"Um, nothin' at all, thank you. My legs are just fine and dandy."</p></div></footer>
+
+<section id="work"><div class="w">
+<div class="hd"><h2>Work</h2><p>Four studio projects from my architecture degree at Sheffield. Tap any image to enlarge.</p></div>
+<div class="pjs"><figure class="pj wide" data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/section-e5b08fe59bbe.jpg?w=1200" data-cap="Made, un-made, remade, Reclaimed material, rebuilt into something new. Shown in a 2022 school exhibition."><div class="pjimg"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/section-e5b08fe59bbe.jpg?w=1200" alt="Made, un-made, remade" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>Made, un-made, remade</b><span>Reclaimed material, rebuilt into something new. Shown in a 2022 school exhibition.</span><i>Studio project P2</i></figcaption></figure><figure class="pj " data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_7638.jpg.jpg?w=1200" data-cap="Garden in Iceland, A tropical garden."><div class="pjimg"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_7638.jpg.jpg?w=1200" alt="Garden in Iceland" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>Garden in Iceland</b><span>A tropical garden.</span><i>Studio project P1</i></figcaption></figure><figure class="pj " data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/image.png?w=1200" data-cap="Community, Multi-generation housing."><div class="pjimg"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/image.png?w=1200" alt="Community" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>Community</b><span>Multi-generation housing.</span><i>Studio project P3</i></figcaption></figure><figure class="pj wide" data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/screenshot-2021-12-22-010253.png?w=1000" data-cap="Library, A community library."><div class="pjimg"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/screenshot-2021-12-22-010253.png?w=1000" alt="Library" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"></div><figcaption><b>Library</b><span>A community library.</span><i>Studio project P2</i></figcaption></figure></div>
+</div></section>
+
+<section id="photos"><div class="w">
+<div class="hd"><h2>Photos</h2><p>Common shots from places I stopped long enough to look at.</p></div>
+<div class="chips" role="group" aria-label="Filter by country"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="China">China</button><button class="chip" data-f="England">England</button><button class="chip" data-f="Portugal">Portugal</button><button class="chip" data-f="France">France</button></div>
+<div class="gal" id="gal"><figure class="ph" data-c="Portugal" data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_0136.jpg?w=1200" data-cap="Lisbon, Portugal"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_0136.jpg?w=1200" alt="Lisbon, Portugal" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"><figcaption>Lisbon<small>Portugal</small></figcaption></figure><figure class="ph" data-c="England" data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_7060-2-edited-1.jpg" data-cap="Scarborough, England"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_7060-2-edited-1.jpg" alt="Scarborough, England" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"><figcaption>Scarborough<small>England</small></figcaption></figure><figure class="ph" data-c="China" data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_3280.jpg?w=1200" data-cap="Hebei, China"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_3280.jpg?w=1200" alt="Hebei, China" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"><figcaption>Hebei<small>China</small></figcaption></figure><figure class="ph" data-c="France" data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_1660-edited.jpg" data-cap="Paris, France"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2023/03/img_1660-edited.jpg" alt="Paris, France" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"><figcaption>Paris<small>France</small></figcaption></figure><figure class="ph" data-c="China" data-lb="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_5613.jpg?w=1200" data-cap="Tibet, China"><img src="https://fugitive7.wordpress.com/wp-content/uploads/2021/12/img_5613.jpg?w=1200" alt="Tibet, China" loading=lazy referrerpolicy="no-referrer" onerror="this.remove()"><figcaption>Tibet<small>China</small></figcaption></figure></div>
+</div></section>
+
+<section id="play"><div class="w">
+<div class="hd"><h2>Play</h2><p>Two small things I could not resist building.</p></div>
+<div class="play">
+<canvas id="cv" width="640" height="480" role="img" aria-label="Isometric block model. Click a tile to raise it."></canvas>
+<div><h3 style="font-size:1.5rem;margin-bottom:8px">Tiny massing model</h3>
+<p>Click a tile to stack it higher. Click a full stack to clear it. Architects call this a massing study. This one has no budget.</p>
+<div class="ctl"><button id="rnd">Surprise me</button><button id="clr">Clear</button></div></div>
+</div>
+<div class="hd" style="margin-top:70px"><h2>Distance</h2><p>How far each place is from Singapore, in a straight line.</p></div>
+<ul class="dist" id="dist"><li style="--w:1.000"><span>Toronto<small>Canada</small></span><em>15,008 km</em></li><li style="--w:0.792"><span>Lisbon<small>Portugal</small></span><em>11,886 km</em></li><li style="--w:0.726"><span>Sheffield<small>England</small></span><em>10,899 km</em></li><li style="--w:0.720"><span>Scarborough<small>England</small></span><em>10,809 km</em></li><li style="--w:0.715"><span>Paris<small>France</small></span><em>10,737 km</em></li><li style="--w:0.298"><span>Beijing<small>China</small></span><em>4,477 km</em></li><li style="--w:0.282"><span>Hebei<small>China</small></span><em>4,229 km</em></li><li style="--w:0.229"><span>Tibet<small>China</small></span><em>3,430 km</em></li></ul>
+</div></section>
+
+<section id="about"><div class="w">
+<div class="hd"><h2>About</h2><p>Born in Hebei. Studied in Sheffield and Singapore.</p></div>
+<div class="ab">
+<div>
+<p>I grew up wanting to be an architect. I liked building models and thinking about how a building would feel before it existed. I finished high school in Toronto, then studied architecture at the University of Sheffield, where one project on reclaimed materials ended up in an exhibition.</p>
+<p>These days I live in Singapore, work in e-commerce, and take photographs on the side. This site is where the buildings, the pictures and the odd joke live together.</p>
+<div class="skills"><span>Design</span><span>Data analytics</span><span>Office software</span><span>Photography</span></div>
+</div>
+<ol class="tl">
+<li><b>Toronto</b><span>High school</span></li>
+<li><b>Sheffield, 2019 to 2022</b><span>Architecture degree, RIBA Part 1</span></li>
+<li><b>Singapore, 2023 to 2025</b><span>Master of Arts in Arts and Cultural Entrepreneurship, National University of Singapore</span></li>
+<li><b>Internships</b><span>Product management at TikTok. Business strategy at Y1 and RSM.</span></li>
+<li><b>Now</b><span>Singapore, e-commerce</span></li>
+</ol>
+</div>
+<div class="stats"><div><b data-n="4">0</b><span>countries lived in</span></div><div><b data-n="9">0</b><span>places on this page</span></div><div><b data-n="4">0</b><span>studio projects shown</span></div></div>
+</div></section>
+
+<footer id="contact"><div class="w">
+<h2>Say hello</h2>
+<p>Had a brainwave? Send it over.</p>
+<div class="row"><a class="b" href="mailto:shi.harry.77@gmail.com">shi.harry.77@gmail.com</a><button id="copy">Copy address</button></div>
+<div class="joke" id="joke"><p>"What's wrong with your legs?"</p><button id="jb">Reply</button><p class="re">"Um, nothin' at all, thank you. My legs are just fine and dandy."</p></div>
+<small class="f">Fugitive, built by Harry. Powered by GitHub Pages.</small>
+</div></footer>
+
+<dialog id="lb"><div class="in"><img alt=""><div class="cp"><button id="pv" aria-label="Previous image">Prev</button><span id="cap"></span><button id="nx" aria-label="Next image">Next</button><button id="cl">Close</button></div></div></dialog>
+
 <script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+/* theme */
+var root=document.documentElement;
+try{var th=localStorage.getItem('th');if(th)root.dataset.theme=th}catch(e){}
+$('#theme').onclick=function(){var d=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0e1419';root.dataset.theme=d?'light':'dark';try{localStorage.setItem('th',root.dataset.theme)}catch(e){}draw()};
+/* progress */
+addEventListener('scroll',function(){var h=root.scrollHeight-innerHeight;$('#prog').style.setProperty('--p',(h>0?scrollY/h*100:0)+'%')},{passive:true});
+/* clock + shadow */
 function tick(){
  var d=new Date(Date.now()+8*36e5),h=d.getUTCHours()+d.getUTCMinutes()/60,day=h>=7&&h<19;
- var a=(day?(h-7):((h+5)%24))/12*Math.PI, x=Math.cos(a)*.13, y=.03+(1-Math.sin(a))*.08;
- var s=document.documentElement.style;s.setProperty('--sx',x.toFixed(3)+'em');s.setProperty('--sy',y.toFixed(3)+'em');
- var t=('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2);
- document.getElementById('clock').textContent="It's "+t+" in Singapore. The shadow is cast by the "+(day?"sun":"moon")+".";
+ var a=(day?(h-7):((h+5)%24))/12*Math.PI,x=Math.cos(a)*.1,y=.03+(1-Math.sin(a))*.06;
+ root.style.setProperty('--sx',x.toFixed(3)+'em');root.style.setProperty('--sy',y.toFixed(3)+'em');
+ $('#t').textContent=('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)+(day?' sun':' moon');
 }
-tick();setInterval(tick,60000);
+tick();setInterval(tick,30000);
+/* weather */
+var codes={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+fetch('https://api.open-meteo.com/v1/forecast?latitude=1.29&longitude=103.85&current=temperature_2m,weather_code').then(function(r){return r.json()}).then(function(j){
+ $('#wx').textContent=Math.round(j.current.temperature_2m)+'°C, '+(codes[j.current.weather_code]||'Weather');
+}).catch(function(){$('#wx').textContent='Warm, probably'});
+/* gallery filter */
+$$('.chip').forEach(function(b){b.onclick=function(){
+ $$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ var f=b.dataset.f;$$('.ph').forEach(function(p){p.style.display=(f==='all'||p.dataset.c===f)?'':'none'});
+}});
+/* lightbox */
+var lb=$('#lb'),items=$$('[data-lb]'),cur=0;
+function show(i){var v=items.filter(function(e){return e.offsetParent!==null});cur=((i%v.length)+v.length)%v.length;var e=v[cur];$('img',lb).src=e.dataset.lb;$('#cap').textContent=e.dataset.cap;lb._v=v}
+items.forEach(function(e){e.tabIndex=0;var o=function(){var v=items.filter(function(x){return x.offsetParent!==null});lb.showModal();show(v.indexOf(e))};e.onclick=o;e.onkeydown=function(k){if(k.key==='Enter')o()}});
+$('#pv').onclick=function(){show(cur-1)};$('#nx').onclick=function(){show(cur+1)};$('#cl').onclick=function(){lb.close()};
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('in'))lb.close()});
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+/* counters + bars on view */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+ if(e.target.id==='dist')e.target.classList.add('on');
+ $$('[data-n]',e.target).forEach(function(n){var t=+n.dataset.n,s=performance.now();(function f(now){var p=Math.min(1,(now-s)/900);n.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(f)})(s)});
+})},{threshold:.25});
+io.observe($('#dist'));io.observe($('.stats'));
+/* massing toy */
+var cv=$('#cv'),cx=cv.getContext('2d'),N=6,H=[],TW=96,TH=48,BH=26;
+function clr(){H=[];for(var i=0;i<N;i++){H.push([]);for(var j=0;j<N;j++)H[i].push(0)}}
+clr();H[1][1]=2;H[1][2]=1;H[2][1]=3;H[4][3]=2;H[4][4]=4;
+function P(i,j,h){return [cv.width/2+(i-j)*TW/2,120+(i+j)*TH/2-h*BH]}
+function poly(pts,c){cx.beginPath();pts.forEach(function(p,k){k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.closePath();cx.fillStyle=c;cx.fill();cx.strokeStyle=cs.ink;cx.lineWidth=1.2;cx.stroke()}
+var cs={};
+function draw(){
+ var s=getComputedStyle(root);cs.ink=s.getPropertyValue('--ink').trim();cs.hot=s.getPropertyValue('--hot').trim();cs.bg=s.getPropertyValue('--bg').trim();
+ cx.clearRect(0,0,cv.width,cv.height);
+ for(var d=0;d<2*N-1;d++)for(var i=0;i<N;i++){var j=d-i;if(j<0||j>=N)continue;var h=H[i][j];
+  var a=P(i,j,h),b=P(i+1,j,h),c=P(i+1,j+1,h),e=P(i,j+1,h);
+  if(h>0){var b0=P(i+1,j,0),c0=P(i+1,j+1,0),e0=P(i,j+1,0);
+   poly([e,c,c0,e0],'rgba(0,0,0,.28)');poly([b,c,c0,b0],'rgba(0,0,0,.12)')}
+  poly([a,b,c,e],h>=4?cs.hot:(h>0?cs.bg:'transparent'));
+  if(h>0&&h<4){cx.globalAlpha=.0}cx.globalAlpha=1}
+}
+function hit(ev){var r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*cv.width/r.width,y=(ev.clientY-r.top)*cv.height/r.height;
+ for(var d=2*N-2;d>=0;d--)for(var i=N-1;i>=0;i--){var j=d-i;if(j<0||j>=N)continue;var h=H[i][j];
+  var pts=[P(i,j,h),P(i+1,j,h),P(i+1,j+1,h),P(i,j+1,h)];cx.beginPath();pts.forEach(function(p,k){k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.closePath();
+  if(cx.isPointInPath(x,y))return [i,j]}return null}
+cv.addEventListener('click',function(ev){var t=hit(ev);if(!t)return;var h=H[t[0]][t[1]];H[t[0]][t[1]]=h>=4?0:h+1;draw()});
+$('#clr').onclick=function(){clr();draw()};
+$('#rnd').onclick=function(){for(var i=0;i<N;i++)for(var j=0;j<N;j++)H[i][j]=Math.random()<.45?Math.floor(Math.random()*5):0;draw()};
+draw();
+/* contact */
+$('#copy').onclick=function(){var b=this;try{navigator.clipboard.writeText('shi.harry.77@gmail.com').then(function(){b.textContent='Copied'})}catch(e){b.textContent='Select the address above'}};
+$('#jb').onclick=function(){$('#joke').classList.add('open');this.remove()};
+})();
 </script>
 </body>
 </html>
