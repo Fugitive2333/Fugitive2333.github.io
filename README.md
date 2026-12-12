@@ -11,5 +11,5 @@ Harry's personal site. One static page, no build step, no server.
 All text and styles are in `index.html`.
 
 ## Photos
-Photos still load from the old WordPress site (fugitive7.wordpress.com), so keep it online
+
 until the originals are copied into this repository and the links are updated.
