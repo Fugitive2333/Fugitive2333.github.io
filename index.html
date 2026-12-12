@@ -57,9 +57,9 @@ h2{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-h
 .pj i{grid-row:1/3;grid-column:2;font-size:.8rem;font-style:normal;align-self:center;color:var(--hot)}
 @media(max-width:640px){.pjs{grid-template-columns:1fr}.pj.wide .pjimg{aspect-ratio:4/3}}
 /* play */
-.play{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;background:var(--card);padding:22px}
-canvas{width:100%;height:auto;aspect-ratio:4/3;touch-action:manipulation;cursor:pointer;display:block}
-.play p{margin-bottom:14px}.play .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.play{display:grid;grid-template-columns:1.7fr 1fr;gap:24px;align-items:center;background:var(--card);padding:22px}
+canvas{width:100%;height:auto;aspect-ratio:4/3;border-radius:2px;touch-action:manipulation;cursor:pointer;display:block}
+.play h3{font-size:1.6rem;margin-bottom:8px}.play p{margin-bottom:16px}.play .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.play button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tm{display:block;font:700 .9rem Syne}.tm b{float:right;color:var(--hot)}.tm input{width:100%;margin-top:10px;accent-color:var(--hot)}
 @media(max-width:760px){.play{grid-template-columns:1fr}}
 /* photos */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -135,10 +135,14 @@ dialog button{color:#fff;border-color:rgba(255,255,255,.5)}
 <section id="play"><div class="w">
 <div class="hd"><h2>Play</h2><p>Two small things I could not resist building.</p></div>
 <div class="play">
-<canvas id="cv" width="640" height="480" role="img" aria-label="Isometric block model. Click a tile to raise it."></canvas>
-<div><h3 style="font-size:1.5rem;margin-bottom:8px">Tiny massing model</h3>
-<p>Click a tile to stack it higher. Click a full stack to clear it. Architects call this a massing study. This one has no budget.</p>
-<div class="ctl"><button id="rnd">Surprise me</button><button id="clr">Clear</button></div></div>
+<canvas id="cv" width="800" height="600" role="img" aria-label="Isometric block model with shadows that follow a sun slider. Tap a tile to build."></canvas>
+<div class="pc">
+<h3>Sun study</h3>
+<p>Tap a tile to raise a block. Then drag the slider and watch the shadows swing round. Architects do exactly this before they decide where a window goes.</p>
+<label class="tm">Time of day <b id="tl">12:00</b><input type="range" id="tm" min="6" max="18" step="0.05" value="12"></label>
+<div class="ctl"><button id="mb" aria-pressed="true">Build</button><button id="me" aria-pressed="false">Erase</button><button id="pd">Play the day</button></div>
+<div class="ctl"><button id="rnd">Surprise me</button><button id="crt">Courtyard</button><button id="clr">Clear</button></div>
+</div>
 </div>
 <div class="hd" style="margin-top:70px"><h2>Distance</h2><p>How far each place is from Singapore, in a straight line.</p></div>
 <ul class="dist" id="dist"><li style="--w:1.000"><span>Toronto<small>Canada</small></span><em>15,008 km</em></li><li style="--w:0.792"><span>Lisbon<small>Portugal</small></span><em>11,886 km</em></li><li style="--w:0.726"><span>Sheffield<small>England</small></span><em>10,899 km</em></li><li style="--w:0.723"><span>Peterlee<small>England</small></span><em>10,855 km</em></li><li style="--w:0.720"><span>Scarborough<small>England</small></span><em>10,809 km</em></li><li style="--w:0.715"><span>Paris<small>France</small></span><em>10,737 km</em></li><li style="--w:0.551"><span>Giza<small>Egypt</small></span><em>8,276 km</em></li><li style="--w:0.420"><span>Sydney<small>Australia</small></span><em>6,299 km</em></li><li style="--w:0.354"><span>Tokyo<small>Japan</small></span><em>5,317 km</em></li><li style="--w:0.298"><span>Beijing<small>China</small></span><em>4,477 km</em></li><li style="--w:0.286"><span>Jeju<small>South Korea</small></span><em>4,291 km</em></li><li style="--w:0.282"><span>Hebei<small>China</small></span><em>4,229 km</em></li><li style="--w:0.229"><span>Tibet<small>China</small></span><em>3,430 km</em></li><li style="--w:0.173"><span>Hong Kong<small>Hong Kong</small></span><em>2,591 km</em></li><li style="--w:0.111"><span>Bali<small>Indonesia</small></span><em>1,669 km</em></li></ul>
@@ -213,31 +217,68 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
  $$('[data-n]',e.target).forEach(function(n){var t=+n.dataset.n,s=performance.now();(function f(now){var p=Math.min(1,(now-s)/900);n.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(f)})(s)});
 })},{threshold:.25});
 io.observe($('#dist'));io.observe($('.stats'));
-/* massing toy */
-var cv=$('#cv'),cx=cv.getContext('2d'),N=6,H=[],TW=96,TH=48,BH=26;
+/* sun study */
+var cv=$('#cv'),cx=cv.getContext('2d'),N=7,H,TW=110,TH=55,BH=38,OX=cv.width/2,OY=170,T=12,hov=null,mode=1,raf=0;
+var sh=document.createElement('canvas');sh.width=cv.width;sh.height=cv.height;var sc=sh.getContext('2d');
 function clr(){H=[];for(var i=0;i<N;i++){H.push([]);for(var j=0;j<N;j++)H[i].push(0)}}
-clr();H[1][1]=2;H[1][2]=1;H[2][1]=3;H[4][3]=2;H[4][4]=4;
-function P(i,j,h){return [cv.width/2+(i-j)*TW/2,120+(i+j)*TH/2-h*BH]}
-function poly(pts,c){cx.beginPath();pts.forEach(function(p,k){k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.closePath();cx.fillStyle=c;cx.fill();cx.strokeStyle=cs.ink;cx.lineWidth=1.2;cx.stroke()}
-var cs={};
+function P(i,j,h){return [OX+(i-j)*TW/2,OY+(i+j)*TH/2-h*BH]}
+function mix(a,b,k){return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}
+function rgb(c,m){return 'rgb('+Math.round(Math.min(255,c[0]*m))+','+Math.round(Math.min(255,c[1]*m))+','+Math.round(Math.min(255,c[2]*m))+')'}
+function hull(p){p.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});var cr=function(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])},l=[],u=[],k;
+ for(k=0;k<p.length;k++){while(l.length>1&&cr(l[l.length-2],l[l.length-1],p[k])<=0)l.pop();l.push(p[k])}
+ for(k=p.length-1;k>=0;k--){while(u.length>1&&cr(u[u.length-2],u[u.length-1],p[k])<=0)u.pop();u.push(p[k])}
+ l.pop();u.pop();return l.concat(u)}
+function path(pts){cx.beginPath();pts.forEach(function(p,k){k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.closePath()}
+function face(pts,col){path(pts);cx.fillStyle=col;cx.fill();cx.strokeStyle='rgba(20,28,36,.55)';cx.lineWidth=1;cx.stroke()}
 function draw(){
- var s=getComputedStyle(root);cs.ink=s.getPropertyValue('--ink').trim();cs.hot=s.getPropertyValue('--hot').trim();cs.bg=s.getPropertyValue('--bg').trim();
- cx.clearRect(0,0,cv.width,cv.height);
- for(var d=0;d<2*N-1;d++)for(var i=0;i<N;i++){var j=d-i;if(j<0||j>=N)continue;var h=H[i][j];
-  var a=P(i,j,h),b=P(i+1,j,h),c=P(i+1,j+1,h),e=P(i,j+1,h);
-  if(h>0){var b0=P(i+1,j,0),c0=P(i+1,j+1,0),e0=P(i,j+1,0);
-   poly([e,c,c0,e0],'rgba(0,0,0,.28)');poly([b,c,c0,b0],'rgba(0,0,0,.12)')}
-  poly([a,b,c,e],h>=4?cs.hot:(h>0?cs.bg:'transparent'));
-  if(h>0&&h<4){cx.globalAlpha=.0}cx.globalAlpha=1}
+ var W=cv.width,Hh=cv.height,u=(T-6)/12,s=Math.sin(Math.PI*u),e=Math.pow(1-s,2),phi=Math.PI*(-.25+1.5*u),alt=.18+.95*s,
+  L=[Math.cos(phi),Math.sin(phi)],k=1/Math.tan(alt);
+ var g=cx.createLinearGradient(0,0,0,Hh),top=mix([128,172,222],[52,58,112],e),bot=mix([228,238,246],[255,156,104],e);
+ g.addColorStop(0,rgb(top,1));g.addColorStop(1,rgb(bot,1));cx.fillStyle=g;cx.fillRect(0,0,W,Hh);
+ /* sun */
+ var sx=W*(.9-.8*u),sy=60+(1-s)*110,gl=cx.createRadialGradient(sx,sy,4,sx,sy,70);gl.addColorStop(0,'rgba(255,240,200,.95)');gl.addColorStop(1,'rgba(255,200,120,0)');
+ cx.fillStyle=gl;cx.fillRect(sx-80,sy-80,160,160);cx.beginPath();cx.arc(sx,sy,15,0,7);cx.fillStyle=e>.5?'#ff7a45':'#fff3c4';cx.fill();
+ /* ground */
+ path([P(0,0,0),P(N,0,0),P(N,N,0),P(0,N,0)]);cx.fillStyle='rgba(255,255,255,.4)';cx.fill();cx.strokeStyle='rgba(20,28,36,.35)';cx.lineWidth=1.2;cx.stroke();
+ cx.beginPath();for(var q=1;q<N;q++){var a=P(q,0,0),b=P(q,N,0),c=P(0,q,0),d=P(N,q,0);cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.moveTo(c[0],c[1]);cx.lineTo(d[0],d[1])}cx.strokeStyle='rgba(20,28,36,.15)';cx.stroke();
+ /* shadows (opaque on a side canvas, then blended once so overlaps do not stack) */
+ sc.clearRect(0,0,W,Hh);sc.fillStyle='#0b1a2a';
+ for(var i=0;i<N;i++)for(var j=0;j<N;j++){var h=H[i][j];if(!h)continue;var hh=h*.62,ox=-L[0]*k*hh,oy=-L[1]*k*hh,pts=[];
+  [[0,0],[1,0],[1,1],[0,1]].forEach(function(c){pts.push([i+c[0],j+c[1]]);pts.push([i+c[0]+ox,j+c[1]+oy])});
+  var hl=hull(pts);sc.beginPath();hl.forEach(function(p,n){var q=P(p[0],p[1],0);n?sc.lineTo(q[0],q[1]):sc.moveTo(q[0],q[1])});sc.closePath();sc.fill()}
+ cx.save();cx.beginPath();var gp=[P(0,0,0),P(N,0,0),P(N,N,0),P(0,N,0)];gp.forEach(function(p,n){n?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.closePath();cx.clip();cx.globalAlpha=.33+.12*s;cx.drawImage(sh,0,0);cx.restore();
+ /* hover */
+ if(hov){var hp=[P(hov[0],hov[1],H[hov[0]][hov[1]]),P(hov[0]+1,hov[1],H[hov[0]][hov[1]]),P(hov[0]+1,hov[1]+1,H[hov[0]][hov[1]]),P(hov[0],hov[1]+1,H[hov[0]][hov[1]])];}
+ /* buildings, back to front */
+ var base=[236,230,218],tint=mix([1,1,1],[1.02,.8,.62],e),bc=[base[0]*tint[0],base[1]*tint[1],base[2]*tint[2]],tall=0;
+ for(var d2=0;d2<2*N-1;d2++)for(var i2=0;i2<N;i2++){var j2=d2-i2;if(j2<0||j2>=N)continue;var h2=H[i2][j2];if(!h2)continue;
+  var rF=.4+.55*Math.max(0,L[0]),lF=.4+.55*Math.max(0,L[1]);
+  face([P(i2+1,j2,h2),P(i2+1,j2+1,h2),P(i2+1,j2+1,0),P(i2+1,j2,0)],rgb(bc,rF));
+  face([P(i2,j2+1,h2),P(i2+1,j2+1,h2),P(i2+1,j2+1,0),P(i2,j2+1,0)],rgb(bc,lF));
+  cx.strokeStyle='rgba(20,28,36,.28)';cx.lineWidth=1;cx.beginPath();
+  for(var f=1;f<h2;f++){var r1=P(i2+1,j2,f),r2=P(i2+1,j2+1,f),l2=P(i2,j2+1,f);cx.moveTo(r1[0],r1[1]);cx.lineTo(r2[0],r2[1]);cx.lineTo(l2[0],l2[1])}cx.stroke();
+  face([P(i2,j2,h2),P(i2+1,j2,h2),P(i2+1,j2+1,h2),P(i2,j2+1,h2)],h2>=6?'#ff6a3d':rgb(bc,.82+.3*s));}
+ if(hov){path(hp);cx.strokeStyle='#ff4b1f';cx.lineWidth=3;cx.stroke()}
 }
 function hit(ev){var r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*cv.width/r.width,y=(ev.clientY-r.top)*cv.height/r.height;
  for(var d=2*N-2;d>=0;d--)for(var i=N-1;i>=0;i--){var j=d-i;if(j<0||j>=N)continue;var h=H[i][j];
-  var pts=[P(i,j,h),P(i+1,j,h),P(i+1,j+1,h),P(i,j+1,h)];cx.beginPath();pts.forEach(function(p,k){k?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.closePath();
-  if(cx.isPointInPath(x,y))return [i,j]}return null}
-cv.addEventListener('click',function(ev){var t=hit(ev);if(!t)return;var h=H[t[0]][t[1]];H[t[0]][t[1]]=h>=4?0:h+1;draw()});
+  path([P(i,j,h),P(i+1,j,h),P(i+1,j+1,h),P(i,j+1,h)]);if(cx.isPointInPath(x,y))return [i,j];
+  if(h>0){path([P(i+1,j,h),P(i+1,j+1,h),P(i+1,j+1,0),P(i+1,j,0)]);if(cx.isPointInPath(x,y))return [i,j];path([P(i,j+1,h),P(i+1,j+1,h),P(i+1,j+1,0),P(i,j+1,0)]);if(cx.isPointInPath(x,y))return [i,j]}}
+ return null}
+cv.addEventListener('pointermove',function(ev){if(ev.pointerType==='touch')return;hov=hit(ev);draw()});
+cv.addEventListener('pointerleave',function(){hov=null;draw()});
+cv.addEventListener('click',function(ev){var t=hit(ev);if(!t)return;var h=H[t[0]][t[1]];
+ H[t[0]][t[1]]=mode?(h>=6?0:h+1):Math.max(0,h-1);draw()});
+function setMode(m){mode=m;$('#mb').setAttribute('aria-pressed',m===1);$('#me').setAttribute('aria-pressed',m===0)}
+$('#mb').onclick=function(){setMode(1)};$('#me').onclick=function(){setMode(0)};
+function setT(v){T=+v;$('#tm').value=T;var h=Math.floor(T),m=Math.round((T-h)*60);if(m===60){h++;m=0}$('#tl').textContent=('0'+h).slice(-2)+':'+('0'+m).slice(-2);draw()}
+$('#tm').oninput=function(){stop();setT(this.value)};
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0;$('#pd').textContent='Play the day'}}
+$('#pd').onclick=function(){if(raf){stop();return}this.textContent='Stop';var s0=performance.now(),t0=T>=17.9?6:T;(function f(now){var v=t0+(now-s0)/700;if(v>=18){setT(18);stop();return}setT(v);raf=requestAnimationFrame(f)})(s0)};
 $('#clr').onclick=function(){clr();draw()};
-$('#rnd').onclick=function(){for(var i=0;i<N;i++)for(var j=0;j<N;j++)H[i][j]=Math.random()<.45?Math.floor(Math.random()*5):0;draw()};
-draw();
+$('#rnd').onclick=function(){for(var i=0;i<N;i++)for(var j=0;j<N;j++)H[i][j]=Math.random()<.5?1+Math.floor(Math.random()*5):0;H[3][3]=6;draw()};
+$('#crt').onclick=function(){clr();for(var i=0;i<N;i++)for(var j=0;j<N;j++)if(i===0||j===0||i===N-1||j===N-1)H[i][j]=(i+j)%3===0?4:3;H[0][0]=6;H[N-1][N-1]=5;draw()};
+clr();H[1][1]=3;H[1][2]=2;H[2][1]=4;H[4][3]=2;H[4][4]=5;H[3][5]=3;setT(15);
 /* contact */
 $('#copy').onclick=function(){var b=this;try{navigator.clipboard.writeText('shi.harry.77@gmail.com').then(function(){b.textContent='Copied'})}catch(e){b.textContent='Select the address above'}};
 $('#jb').onclick=function(){$('#joke').classList.add('open');this.remove()};
