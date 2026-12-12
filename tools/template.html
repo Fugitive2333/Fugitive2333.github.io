@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fugitive, by Harry</title>
+<meta name="description" content="Harry's architecture work, photographs and life. Fleeting.">
+<meta property="og:title" content="Fugitive, by Harry">
+<meta property="og:description" content="Architecture, photographs and a shadow that follows Singapore time.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8ebec;--card:#dde2e3;--ink:#10161c;--mute:color-mix(in srgb,var(--ink) 62%,transparent);--line:color-mix(in srgb,var(--ink) 22%,transparent);--hot:#ff4b1f;--blue:#1b3dbd;--shade:#a8b2b4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1419;--card:#18202a;--ink:#e6ebec;--hot:#ff6a3d;--blue:#0b1e6e;--shade:#04070a}}
+:root[data-theme=dark]{--bg:#0e1419;--card:#18202a;--ink:#e6ebec;--hot:#ff6a3d;--blue:#0b1e6e;--shade:#04070a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:1rem/1.6 Newsreader,Georgia,serif;overflow-x:hidden}
+h1,h2,h3,nav,.sx,figcaption,button,.chip{font-family:Syne,system-ui,sans-serif}
+.w{max-width:1060px;margin:auto;padding:0 20px}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button{cursor:pointer;color:inherit;background:none;border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:700;font-size:.85rem}
+button:hover{border-color:var(--ink)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;gap:22px;height:56px}
+.bar b{font:800 1.15rem Syne;margin-right:auto}
+.bar a{text-decoration:none;font:700 .85rem Syne}.bar a:hover{color:var(--hot)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--hot);width:var(--p,0%)}
+@media(max-width:640px){.bar a{display:none}}
+/* hero */
+header{padding-top:clamp(36px,8vh,72px)}
+h1{font-size:clamp(3rem,13vw,8rem);font-weight:800;letter-spacing:-.05em;line-height:.95;padding-bottom:.12em;text-shadow:var(--sx,.07em) var(--sy,.07em) 0 var(--shade)}
+.lede{max-width:32ch;font-size:clamp(1.1rem,3.4vw,1.3rem);line-height:1.35;margin:10px 0 34px}
+.tb{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);font-family:Syne}
+.tb div{padding:10px 14px;border-right:1px solid var(--ink)}.tb div:last-child{border:0}
+.tb small{display:block;font-weight:500;font-size:.72rem;color:var(--mute)}.tb span{font-weight:700;font-size:1.02rem}
+@media(max-width:760px){.tb{grid-template-columns:1fr 1fr}.tb div:nth-child(2){border-right:0}.tb div:nth-child(-n+2){border-bottom:1px solid var(--ink)}}
+.cover{margin-top:14px;aspect-ratio:21/9;max-height:42vh;background:var(--card);overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+/* sections */
+section{padding-top:clamp(56px,9vw,84px)}
+.hd{display:flex;align-items:baseline;gap:18px;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:26px}
+h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.hd p{margin-left:auto;max-width:34ch;color:var(--mute);font-size:.95rem;line-height:1.4}
+@media(max-width:700px){.hd{flex-direction:column;gap:8px}.hd p{margin:0}}
+/* projects */
+.pjs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pj{background:var(--card);position:relative}.pj.wide{grid-column:1/-1}
+.pjimg{aspect-ratio:4/3;position:relative;overflow:hidden;cursor:zoom-in}.pj.dark .pjimg{background:#000}
+.pj.wide .pjimg{aspect-ratio:2/1}
+.pjimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s}
+.pj:hover img{transform:scale(1.03)}
+.pj figcaption{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 14px;font-weight:500}
+.pj b{font-size:1rem;font-weight:700}.pj span{grid-column:1;font:400 .95rem Newsreader;color:var(--mute)}
+.pj i{grid-row:1/3;grid-column:2;font-size:.8rem;font-style:normal;align-self:center;color:var(--hot)}
+@media(max-width:640px){.pjs{grid-template-columns:1fr}.pj.wide .pjimg{aspect-ratio:4/3}}
+/* play */
+/* map */
+.mapbox{background:var(--card);padding:10px 10px 6px}
+.wm{width:100%;height:auto;display:block;touch-action:manipulation}
+.land{fill:var(--ink);opacity:.16}
+.pin{cursor:pointer;outline:none}.pin .hit{fill:transparent}.pin .dot{fill:var(--hot);stroke:var(--bg);stroke-width:2;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.pin:hover .dot,.pin:focus-visible .dot,.pin.on .dot{transform:scale(1.5)}
+.pin .ring{fill:none;stroke:var(--hot);stroke-width:1.5;opacity:.45;transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
+@keyframes pl{from{transform:scale(.8);opacity:.6}to{transform:scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pin .ring{animation:none}}
+.playing .pin{display:none}.playing .wm{cursor:crosshair}
+.mb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 4px 6px;font-family:Syne}
+.mb #mi{font-weight:700;margin-right:auto}
+.gm{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:16px;align-items:center;padding:10px;margin-bottom:10px;background:var(--bg);border:1px solid var(--ink)}
+.gm img{width:100%;max-height:28vh;object-fit:cover;display:block;background:var(--card)}
+.gm p{margin-bottom:10px}.gm b{font-family:Syne}.gm .ctl{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.gm{grid-template-columns:1fr}.gm img{max-height:26vh}}
+/* photos */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gal{columns:3;column-gap:8px}@media(max-width:700px){.gal{columns:2;column-gap:6px}.ph{margin-bottom:6px}}
+.ph{break-inside:avoid;margin-bottom:8px;position:relative;background:var(--card);min-height:180px;cursor:zoom-in;overflow:hidden}
+.ph img{width:100%;display:block;transition:transform .5s}.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:0;bottom:0;right:0;padding:40px 14px 12px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .25s}
+.ph:hover figcaption,.ph:focus-visible figcaption{opacity:1}.ph small{margin-left:8px;font-weight:500;opacity:.8}.ph em{display:block;font:400 .9rem/1.3 Newsreader,serif;font-style:normal;margin-top:3px}
+@media(hover:none){.ph figcaption{opacity:1}}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ab p+p{margin-top:1em}
+.tl{list-style:none;padding:0;border-left:2px solid var(--ink)}
+.tl li{position:relative;padding:0 0 22px 22px}.tl li::before{content:"";position:absolute;left:-7px;top:.5em;width:12px;height:12px;background:var(--hot)}
+.tl b{display:block;font:700 1.05rem Syne}.tl span{color:var(--mute)}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.skills span{border:1px solid var(--ink);padding:5px 12px;border-radius:99px;font:700 .85rem Syne}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:1px solid var(--ink)}
+.stats div{padding:16px 0}.stats b{display:block;font:800 clamp(2rem,6vw,3.2rem) Syne;line-height:1}.stats span{color:var(--mute)}
+@media(max-width:760px){.ab{grid-template-columns:1fr;gap:10px}}
+/* footer */
+footer{margin-top:110px;background:var(--blue);color:#fff;padding:70px 0 50px}
+footer h2{font-size:clamp(2.2rem,8vw,4.5rem)}
+footer .row{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+footer button,footer a.b{border-color:rgba(255,255,255,.5);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:9px 18px;font:700 .9rem Syne}
+.joke{max-width:46ch;margin-top:40px;border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+.joke button{margin-top:12px}
+.joke .re{display:none;margin-top:10px}.joke.open .re{display:block}
+small.f{display:block;margin-top:50px;opacity:.7;font-size:.9rem}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%}
+dialog::backdrop{background:rgba(5,8,10,.92)}
+dialog .in{height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:16px;color:#fff}
+dialog img{max-width:100%;max-height:82vh;object-fit:contain}
+dialog .cp{display:flex;gap:10px;align-items:center;font-family:Syne;font-weight:700}
+dialog button{color:#fff;border-color:rgba(255,255,255,.5)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="w"><b>Fugitive</b><a href="#work">Work</a><a href="#map">Map</a><a href="#photos">Photos</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" aria-label="Switch light and dark theme">Theme</button></div><div class="prog" id="prog"></div></div>
+<header class="w">
+<h1>Fugitive</h1>
+<p class="lede">Trained as an architect. Now working in e-commerce, and still photographing the buildings.</p>
+<div class="tb" aria-label="Where Harry is now">
+<div><small>Name</small><span>Harry</span></div>
+<div><small>Based in</small><span>Singapore</span></div>
+<div><small>Local time</small><span id="t">--:--</span></div>
+<div><small>Outside</small><span id="wx">checking</span></div>
+</div>
+<div class="cover">__HERO__</div>
+</header>
+
+<section id="work"><div class="w">
+<div class="hd"><h2>Work</h2><p>Four projects from my architecture degree at Sheffield, 2019 to 2022.</p></div>
+<div class="pjs">__P__</div>
+</div></section>
+
+<section id="map"><div class="w">
+<div class="hd"><h2>Map</h2><p>__NPH__ pictures from __NPL__ places. Tap a dot to see what is there.</p></div>
+<div class="gm" id="gm" hidden><img id="gimg" alt="Mystery photograph"><div><p id="gt"></p><div class="ctl"><button id="gnx" hidden>Next</button><button id="gx">Stop</button></div></div></div>
+<div class="mapbox" id="mapbox">__MAP__
+<div class="mb"><span id="mi">Tap a dot.</span><button id="mgo" hidden>View photos</button><button id="gplay">Game: guess where I took it</button></div></div>
+</div></section>
+
+<section id="photos"><div class="w">
+<div class="hd"><h2>Photos</h2><p>__NPH__ pictures from __NPL__ places. Tap one to see it large.</p></div>
+<div class="chips" role="group" aria-label="Filter by country"><button class="chip" data-f="all" aria-pressed="true">All</button>__CHIPS__</div>
+<div class="gal" id="gal">__G__</div>
+</div></section>
+
+<section id="about"><div class="w">
+<div class="hd"><h2>About</h2><p>From Hebei, by way of Toronto and Sheffield.</p></div>
+<div class="ab">
+<div>
+<p>I went to Sheffield to become an architect and never quite stopped thinking like one. On holiday I still end up photographing stairwells, pavilions and concrete.</p>
+<p>Since then I have studied and worked in Singapore, where I live now. The job is e-commerce, which is a long way from drawing sections, though both are about making a thing people can find their way around.</p>
+<p>This site began in 2020 as a student blog called Supreme Web. This is the second version, rebuilt in December 2026.</p>
+<div class="skills"><span>Design</span><span>Data analytics</span><span>Office software</span><span>Photography</span></div>
+</div>
+<ol class="tl">
+<li><b>Toronto</b><span>High school</span></li>
+<li><b>Sheffield, 2019 to 2022</b><span>Architecture degree, RIBA Part 1</span></li>
+<li><b>Singapore, 2023 to 2025</b><span>Master of Arts in Arts and Cultural Entrepreneurship, National University of Singapore</span></li>
+<li><b>Internships</b><span>Product management at TikTok. Business strategy at Y1 and RSM.</span></li>
+<li><b>Now</b><span>Singapore, e-commerce</span></li>
+</ol>
+</div>
+<div class="stats"><div><b data-n="4">0</b><span>countries lived in</span></div><div><b data-n="__NP__">0</b><span>places on this page</span></div><div><b data-n="4">0</b><span>studio projects shown</span></div></div>
+</div></section>
+
+<footer id="contact"><div class="w">
+<h2>Write to me</h2>
+<p>About a building, a photo, a trip, or anything else. I read everything.</p>
+<div class="row"><a class="b" href="mailto:shi.harry.77@gmail.com">shi.harry.77@gmail.com</a><button id="copy">Copy address</button></div>
+<div class="joke" id="joke"><p>"What's wrong with your legs?"</p><button id="jb">Reply</button><p class="re">"Um, nothin' at all, thank you. My legs are just fine and dandy."</p></div>
+<small class="f">Fugitive, built by Harry. Powered by GitHub Pages.</small>
+</div></footer>
+
+<dialog id="lb"><div class="in"><img alt=""><div class="cp"><button id="pv" aria-label="Previous image">Prev</button><span id="cap"></span><button id="nx" aria-label="Next image">Next</button><button id="cl">Close</button></div></div></dialog>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+/* theme */
+var root=document.documentElement;
+try{var th=localStorage.getItem('th');if(th)root.dataset.theme=th}catch(e){}
+$('#theme').onclick=function(){var d=getComputedStyle(root).getPropertyValue('--bg').trim()==='#0e1419';root.dataset.theme=d?'light':'dark';try{localStorage.setItem('th',root.dataset.theme)}catch(e){}draw()};
+/* progress */
+addEventListener('scroll',function(){var h=root.scrollHeight-innerHeight;$('#prog').style.setProperty('--p',(h>0?scrollY/h*100:0)+'%')},{passive:true});
+/* clock + shadow */
+function tick(){
+ var d=new Date(Date.now()+8*36e5),h=d.getUTCHours()+d.getUTCMinutes()/60,day=h>=7&&h<19;
+ var a=(day?(h-7):((h+5)%24))/12*Math.PI,x=Math.cos(a)*.1,y=.03+(1-Math.sin(a))*.06;
+ root.style.setProperty('--sx',x.toFixed(3)+'em');root.style.setProperty('--sy',y.toFixed(3)+'em');
+ $('#t').textContent=('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)+(day?' sun':' moon');
+}
+tick();setInterval(tick,30000);
+/* weather */
+var codes={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+fetch('https://api.open-meteo.com/v1/forecast?latitude=1.29&longitude=103.85&current=temperature_2m,weather_code').then(function(r){return r.json()}).then(function(j){
+ $('#wx').textContent=Math.round(j.current.temperature_2m)+'°C, '+(codes[j.current.weather_code]||'Weather');
+}).catch(function(){$('#wx').textContent='Warm, probably'});
+/* gallery filter */
+$$('.chip').forEach(function(b){b.onclick=function(){
+ $$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+ var f=b.dataset.f;$$('.ph').forEach(function(p){p.style.display=(f==='all'||p.dataset.c===f)?'':'none'});
+}});
+/* lightbox */
+var lb=$('#lb'),items=$$('[data-lb]'),cur=0;
+function show(i){var v=items.filter(function(e){return e.offsetParent!==null});cur=((i%v.length)+v.length)%v.length;var e=v[cur];$('img',lb).src=e.dataset.lb;$('#cap').textContent=e.dataset.cap;lb._v=v}
+items.forEach(function(e){e.tabIndex=0;var o=function(){var v=items.filter(function(x){return x.offsetParent!==null});lb.showModal();show(v.indexOf(e))};e.onclick=o;e.onkeydown=function(k){if(k.key==='Enter')o()}});
+$('#pv').onclick=function(){show(cur-1)};$('#nx').onclick=function(){show(cur+1)};$('#cl').onclick=function(){lb.close()};
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('in'))lb.close()});
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+/* counters + bars on view */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+ 
+ $$('[data-n]',e.target).forEach(function(n){var t=+n.dataset.n,s=performance.now();(function f(now){var p=Math.min(1,(now-s)/900);n.textContent=Math.round(t*p);if(p<1)requestAnimationFrame(f)})(s)});
+})},{threshold:.25});
+io.observe($('.stats'));
+/* map + guess game */
+(function(){
+var svg=$('#wm'),mi=$('#mi'),go=$('#mgo'),cur=null,POOL=__POOL__;
+function sel(p){$$('.pin').forEach(function(x){x.classList.toggle('on',x===p)});cur=p;mi.textContent=p.dataset.t;go.hidden=false}
+$$('.pin').forEach(function(p){p.onclick=function(){sel(p)};p.onmouseenter=function(){if(!playing)sel(p)};p.onfocus=function(){sel(p)};p.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(p)}}});
+go.onclick=function(){if(!cur)return;var c=$('.chip[data-f="'+cur.dataset.c+'"]');if(c)c.click();$('#photos').scrollIntoView({behavior:'smooth'})};
+var playing=false,round=0,total=0,answered=false,picks=[],gl=svg.querySelector('#gl'),NS='http://www.w3.org/2000/svg';
+function hav(a,b,c,d){var p=Math.PI/180,x=Math.sin((c-a)*p/2)*Math.sin((c-a)*p/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)*Math.sin((d-b)*p/2);return Math.round(12742*Math.asin(Math.sqrt(x)))}
+function xy(la,lo){return [(lo+180)/.36,(84-la)/.36]}
+function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);gl.appendChild(e);return e}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(){var seen={},pool=shuffle(POOL.slice()).filter(function(x){return seen[x[1]]?0:(seen[x[1]]=1)});picks=pool.slice(0,5);round=0;total=0;playing=true;$('#mapbox').classList.add('playing');$('#gm').hidden=false;$('#gplay').hidden=true;mi.textContent='';go.hidden=true;next();$('#map').scrollIntoView({behavior:'smooth'})}
+function stop(){playing=false;$('#mapbox').classList.remove('playing');$('#gm').hidden=true;$('#gplay').hidden=false;gl.textContent='';mi.textContent='Tap a dot.'}
+function next(){if(round>=picks.length){fin();return}gl.textContent='';answered=false;$('#gimg').src=picks[round][0];$('#gt').innerHTML='<b>Round '+(round+1)+' of '+picks.length+'.</b> Tap the map where you think this was taken.';$('#gnx').hidden=true;$('#gx').textContent='Stop'}
+function fin(){gl.textContent='';var q=total>=17000?'You could plan my next trip.':total>=10000?'Not bad. You know your way around.':total>=4000?'Right hemisphere, mostly.':'Everything looks the same from a plane.';$('#gt').innerHTML='<b>'+total.toLocaleString()+' out of '+(picks.length*5000).toLocaleString()+'.</b> '+q;$('#gimg').removeAttribute('src');$('#gnx').hidden=false;$('#gnx').textContent='Play again';round=99;$('#gx').textContent='Close'}
+svg.addEventListener('click',function(e){if(!playing||answered||round>=picks.length)return;answered=true;
+ var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(svg.getScreenCTM().inverse()),la=84-q.y*.36,lo=q.x*.36-180,a=picks[round],d=hav(la,lo,a[3],a[4]),s=Math.round(5000*Math.exp(-d/1500));total+=s;
+ var g=xy(la,lo),r=xy(a[3],a[4]);mk('line',{x1:g[0],y1:g[1],x2:r[0],y2:r[1],stroke:'#ff4b1f','stroke-width':2,'stroke-dasharray':'6 5'});mk('circle',{cx:g[0],cy:g[1],r:9,fill:'none',stroke:'#ff4b1f','stroke-width':3});mk('circle',{cx:r[0],cy:r[1],r:10,fill:'#1b3dbd',stroke:'#fff','stroke-width':2});
+ $('#gt').innerHTML='<b>'+a[1]+', '+a[2]+'.</b> You were '+d.toLocaleString()+' km away. Score: +'+s.toLocaleString();round++;$('#gnx').hidden=false;$('#gnx').textContent=round>=picks.length?'See result':'Next';$('#gx').textContent='Stop'});
+$('#gnx').onclick=function(){if(round===99){start();return}next()};
+$('#gx').onclick=stop;$('#gplay').onclick=start;
+})();
+/* contact */
+$('#copy').onclick=function(){var b=this;try{navigator.clipboard.writeText('shi.harry.77@gmail.com').then(function(){b.textContent='Copied'})}catch(e){b.textContent='Select the address above'}};
+$('#jb').onclick=function(){$('#joke').classList.add('open');this.remove()};
+})();
+</script>
+</body>
+</html>

@@ -1,15 +1,10 @@
 # Fugitive
 
-Harry's personal site. One static page, no build step, no server.
+Harry's personal site. Live at https://fugitive2333.github.io/ (GitHub Pages, free, no server).
 
-## Put it online (free)
-1. Create a **public** repository named `Fugitive2333.github.io`.
-2. Upload `index.html`, `.nojekyll` and this file to the `main` branch.
-3. The site appears at https://fugitive2333.github.io after a few minutes.
+- `index.html` is generated. Do not edit it by hand.
+- Edit `tools/template.html` (markup, CSS, JS) and `tools/build.py` (photos, places, copy), then run `python3 tools/build.py`.
+- Photos are in `photos/`. A few images are still loaded from the old WordPress site.
+- The first version of the copy is kept in `archive/` and on the branch `v1-memory`.
 
-## Edit
-All text and styles are in `index.html`.
-
-## Photos
-
-until the originals are copied into this repository and the links are updated.
+Working notes for whoever continues: see [HANDOFF.md](HANDOFF.md).
